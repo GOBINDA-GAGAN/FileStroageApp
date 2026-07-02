@@ -7,7 +7,7 @@ export interface UserDocument extends Document {
   name: string;
   email: string;
   password: string;
-  profilePic?: string;
+  profilePic: string;
 
   createdAt: Date;
   updatedAt: Date;

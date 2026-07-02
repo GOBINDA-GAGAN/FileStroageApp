@@ -11,6 +11,7 @@ import {
 } from "./config/database.config";
 
 import { logger } from "./utils/logger";
+import internallRoute from "./routes/internal";
 
 dotenv.config();
 
@@ -23,13 +24,15 @@ app.use(cors());
 app.use(helmet());
 
 // Health Check Route
-app.get("/", async (req: Request, res: Response) => {
+app.get("/api/v1/health", async (req: Request, res: Response) => {
   res.status(HTTPSTATUS.OK).json({
     success: true,
     message: "🚀 Server is running",
   });
 });;
 
+
+app.use('/api/v1', internallRoute)
 app.use(errorHandler)
 
 

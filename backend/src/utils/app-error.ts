@@ -18,6 +18,27 @@ export class AppError extends Error {
 
 }
 
+export class ConflictException extends Error {
+    public readonly statusCode: number;
+    public readonly errorCode: string;
+
+    constructor(
+        message = "Resource already exists",
+        statusCode = 409,
+        errorCode = "CONFLICT"
+    ) {
+        super(message);
+
+        this.name = "ConflictException";
+        this.statusCode = statusCode;
+        this.errorCode = errorCode;
+
+        Error.captureStackTrace(this, this.constructor);
+    }
+}
+
+
+
 
 export class InternalServerException extends AppError {
     constructor(
